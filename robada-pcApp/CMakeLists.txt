@@ -25,8 +25,10 @@ set(wxBUILD_SHARED OFF)     # For whatever reason wxWidgets doesn't seem to work
 add_subdirectory(wxWidgets)
 
 # RobadaLib
-add_library(robadaLib SHARED "src/robadaLib/private/RequestQueue.cpp" "src/robadaLib/public/RobadaLib.cpp")
+add_library(robadaLib SHARED "src/robadaLib/private/RequestQueue.cpp" 
+"src/robadaLib/public/RobadaLib.cpp" "src/robadaLib/public/Robada.cpp" "src/robadaLib/public/Motor.cpp")
 target_include_directories(robadaLib PUBLIC "include/robadaLib")
+target_link_libraries(robadaLib simpleble::simpleble)
 
 
 
@@ -36,7 +38,7 @@ target_include_directories(robadaLib PUBLIC "include/robadaLib")
 add_library(cliLib SHARED "src/cliLib/cli/Engine.cpp" "src/cliLib/cli/HasHelpInfo.cpp" "src/cliLib/cli/Builtins.cpp"
 "src/cliLib/cli/argument/Argument.cpp" "src/cliLib/cli/argument/ArgumentType.cpp"  
 "src/cliLib/cli/command/CommandGroup.cpp" "src/cliLib/cli/command/Command.cpp" 
-"src/cliLib/robadaCLI/Engine.cpp")
+"src/cliLib/robadaCLI/Engine.cpp" "src/cliLib/robadaCLI/MotorType.cpp")
 target_include_directories(cliLib PUBLIC "include/cliLib")
 target_include_directories(robadaLib PUBLIC "include/robadaLib/public")
 target_link_libraries(cliLib robadaLib)
