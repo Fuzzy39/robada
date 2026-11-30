@@ -41,7 +41,3 @@ This sets up CMake with 'build' as the output folder.
 In theory, the development environment should now be set up.
 
 To build the project run `cmake --build build -j4`. If all goes well, you should find the executables somewhere in the build folder. Namely: `pcApp`, `pcAppConsole`, and (for now) `bleTest`. The first time will take a while, as wxWidgets and simpleBLE need to be built, but it shouldn't have to be built after the first time.
-
-On Windows, if using visual studio as the build system, run `cmake --build build --config Release`
-(This is because I installed simpleble wrong when I did it on my machine, if you do it properly you shouldn't need the --config. TODO: FIX AND REMOVE THIS)
-
