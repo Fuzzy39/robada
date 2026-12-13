@@ -1,5 +1,5 @@
 #include <cli/Builtins.h>
-namespace cli::builtins
+namespace fcli::builtins
 {
     // token/string type
     TokenType::TokenType(): ArgumentType("arbitrary", "Any arbitrary value."){}
@@ -76,7 +76,7 @@ namespace cli::builtins
     }
 
 
-    void registerTypes(cli::Engine& engine)
+    void registerTypes(fcli::Engine& engine)
     {
        
         engine.addType(TOKEN, new TokenType()); 

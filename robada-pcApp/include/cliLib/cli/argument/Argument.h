@@ -2,9 +2,9 @@
 #include <cli/HasHelpInfo.h>
 #include <cli/argument/ArgumentType.h>
 
-namespace cli
+namespace fcli
 {
-    // Represents a command's argument.
+    // Represents a command's argument. This class is not directly used in user code.
     class Argument : public HasHelpInfo
     {
     private:

@@ -10,12 +10,17 @@
 
 
 
-namespace cli
+namespace fcli
 {
     typedef std::map<const std::string, void*> UserArgs;
     typedef std::function<bool(UserArgs, std::ostream&)> CommandFunc;
 
-
+    /*
+    Commands are the heart of FCLI. You make commands to add functionality to your CLI app.
+    Users then can type the name of the command, followed by its arguments, to execute the command.
+    You create a command by calling fcli::Engine::addCommand, and then can call command's various methods 
+    (setDescription, addArgument, addImplementation) to define the command before Engine::initialize is called.
+    */
     class Command : public CommandBase
     {
        
@@ -26,15 +31,23 @@ namespace cli
         CommandFunc onRun; // command implementation. returns success. On failure, prints description.
 
         size_t minArgs;
-        std::vector<std::unique_ptr<cli::Argument>> arguments;
-        std::unique_ptr<cli::Argument> variadicArgument; // null if no vararg
+        std::vector<std::unique_ptr<fcli::Argument>> arguments;
+        std::unique_ptr<fcli::Argument> variadicArgument; // null if no vararg
 
     public:
         Command(TypeRegistry& typeRegistry, std::string name);
     
         // setup commands   
+
+        // Add a string description to appear when using the help command.
         Command* setDescription(std::string description);
 
+        /*
+        Define the implementation of the command. CommandFunc is a function that takes in a map of <std::string, void*>, The map maps
+        your defined argument names to pointers to the types of those arguments. Arguments are validated before your implementation is called,
+        so you can simply static_cast the pointer and retrive the argument.
+        The command also takes a std::ostream, for console (or other) output.
+        */
         Command* setImplementation(const CommandFunc& command);
 
         // add an argument with a name and description.
@@ -70,4 +83,4 @@ namespace cli
     };  
 }
 
-#define COMMAND [](cli::UserArgs args, std::ostream& out)->bool
+#define COMMAND [](fcli::UserArgs args, std::ostream& out)->bool

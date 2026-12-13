@@ -5,10 +5,10 @@
 #include <cstring>
 #include <sstream>
 
-namespace cli
+namespace fcli
 {
 
-    cli::Engine::Engine(std::istream& input, std::ostream& output, std::string cliName, std::string briefDescription)
+    fcli::Engine::Engine(std::istream& input, std::ostream& output, std::string cliName, std::string briefDescription)
         : input(input), output(output), typeRegistry(),
         root(cliName, true)
     {
@@ -18,7 +18,7 @@ namespace cli
         builtins::registerTypes(*this);
     }
 
-    cli::ArgumentType* Engine::addType(ArgTypeId id,  ArgumentType* type)
+    fcli::ArgumentType* Engine::addType(ArgTypeId id,  ArgumentType* type)
     {
         if(initialized) throw std::logic_error("Engine::addType: Can't add commands after initialization.");
 
@@ -36,7 +36,7 @@ namespace cli
 
 
 
-    cli::Command* Engine::addCommand(cli::CommandGroup* parent, std::string name)
+    fcli::Command* Engine::addCommand(fcli::CommandGroup* parent, std::string name)
     {
         if(initialized) throw std::logic_error("Engine::addCommand: Can't add commands after initialization.");
 
@@ -57,7 +57,7 @@ namespace cli
         return toReturn;
     }
 
-    cli::CommandGroup* Engine::addCommandGroup(cli::CommandGroup* parent, std::string name)
+    fcli::CommandGroup* Engine::addCommandGroup(fcli::CommandGroup* parent, std::string name)
     {
         // this is sorta duplicated but for expediency's sake...
         if(initialized) throw std::logic_error("Engine::addCommandGroup: Can't add commands after initialization.");
@@ -79,7 +79,7 @@ namespace cli
         return toReturn;
     }
 
-    void cli::Engine::initialize()
+    void fcli::Engine::initialize()
     {
         implementHelp();
 
@@ -90,7 +90,7 @@ namespace cli
         output << "> ";
     }
 
-    bool cli::Engine::interpret()
+    bool fcli::Engine::interpret()
     {
         if(!initialized) throw std::logic_error("Engine::interpret: Engine not initialized. Call Engine::intialize first."); 
 
@@ -116,7 +116,7 @@ namespace cli
         return s.erase(s.find_last_not_of(" \n\r\t") + 1).erase(0, s.find_first_not_of(" \n\r\t"));
     }
 
-    bool cli::Engine::parseCommand()
+    bool fcli::Engine::parseCommand()
     {
         const size_t MAX_LINE_LEN = 1000;
         char buffer[MAX_LINE_LEN];
@@ -175,7 +175,7 @@ namespace cli
     }
 
 
-    void cli::Engine::implementHelp()
+    void fcli::Engine::implementHelp()
     {
         // help is a fancy special command.
         //addCommand(nullptr, "help", )

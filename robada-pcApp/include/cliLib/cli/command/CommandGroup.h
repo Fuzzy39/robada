@@ -6,9 +6,13 @@
 #include <ostream>
 #include <vector>
 
-namespace cli
+namespace fcli
 {
-
+    /* 
+    A CommandGroup represents a command that has sub-commands.
+    The end-user might type in something like 'CommandGroup subcommand`. to run one of these sub-commands. 
+    You can't supply behavior for CommandGroups, they just act as a group of commands, but they come with help information as well.
+    */
     class CommandGroup : public CommandBase
     {
     private:
@@ -28,6 +32,6 @@ namespace cli
 
  
         CommandBase* findSubCommand(std::string name);
-        bool commandExists(cli::CommandBase* command); // check whether command exists as any child of this command (or child of child, etc.)
+        bool commandExists(fcli::CommandBase* command); // check whether command exists as any child of this command (or child of child, etc.)
     };
 }

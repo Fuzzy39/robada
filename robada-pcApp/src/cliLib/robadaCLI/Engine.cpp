@@ -9,7 +9,7 @@ namespace robadaCLI
         
 
     Engine::Engine(std::istream& input, std::ostream& output) 
-        : cli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit.")
+        : fcli::Engine(input, output, "Robada CLI", "Software for controlling the 3-axis robot Robada.\n\"exit\" or \"quit\" to exit.")
     {
         addType(Types::MOTOR, new MotorType()); 
         registerSharedCommands();  
@@ -36,8 +36,8 @@ namespace robadaCLI
         
         addCommand(test, "sum")
             ->setDescription("sums all of its arguments.\nI mean, checks out, right?")
-            ->addArgument("Term 1", "The first term to add.", cli::builtins::Types::DOUBLE)
-            ->addVariadicArgument("Term ...", "Additional terms to add.", cli::builtins::Types::DOUBLE)
+            ->addArgument("Term 1", "The first term to add.", fcli::builtins::Types::DOUBLE)
+            ->addVariadicArgument("Term ...", "Additional terms to add.", fcli::builtins::Types::DOUBLE)
             ->setImplementation(COMMAND
             {
                 double sum = *static_cast<double*>(args["Term 1"]);
@@ -55,9 +55,9 @@ namespace robadaCLI
         addCommand(test, "repeat")
             ->setDescription("Repeats it's first argument as many times as its second."
                              "\nIf the repeat count isn't provided, repeats twice.")
-            ->addArgument("Word", "The word to repeat.", cli::builtins::Types::TOKEN)
+            ->addArgument("Word", "The word to repeat.", fcli::builtins::Types::TOKEN)
             ->addOptionalArgument("Repeat Count", "The number of times to repeat word. Two is the default.",
-                                    cli::builtins::Types::INT)
+                                    fcli::builtins::Types::INT)
             ->setImplementation(COMMAND
             {
                 std::string* word = static_cast<std::string*>(args["Word"]);
@@ -98,7 +98,7 @@ namespace robadaCLI
         addCommand(robada, "connect")
             ->setDescription("Attempt to connect to Robada.")
             ->addOptionalArgument("Timeout", "The number of seconds to listen for Robada. Default: 3",
-                                    cli::builtins::Types::DOUBLE)
+                                    fcli::builtins::Types::DOUBLE)
             ->setImplementation(COMMAND
             {
                 double* timeoutSecondsPtr = static_cast<double*>(args["Timeout"]);
@@ -211,7 +211,7 @@ namespace robadaCLI
             addCommand(pwm, "set")
             ->setDescription("Set speed of the specified motor.")
             ->addArgument("Motor", "The motor to get the speed of.", Types::MOTOR)
-            ->addArgument("Velocity", "Velocity, from -1 to 1, to set the motor to.", cli::builtins::Types::DOUBLE)
+            ->addArgument("Velocity", "Velocity, from -1 to 1, to set the motor to.", fcli::builtins::Types::DOUBLE)
             ->setImplementation(COMMAND
             {
                

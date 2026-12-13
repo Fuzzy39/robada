@@ -3,7 +3,7 @@
 #include <functional>
 
 
-namespace cli
+namespace fcli
 {
 
     // CommandBase is an abstract class that represents something that the CLI engine can execute.

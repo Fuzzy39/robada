@@ -24,7 +24,7 @@ ConsolePanel::ConsolePanel(wxWindow* parent, wxFrame* mainWindow): wxPanel(paren
         cliEngine->addCommand(nullptr, "clear")
             ->setDescription("Clears the CLI window.")
             ->setImplementation(
-            [&](cli::UserArgs args, std::ostream& out)->bool 
+            [&](fcli::UserArgs args, std::ostream& out)->bool 
             { 
                 // send a clear event. Can't directly clear the control because this is on a different thread.
                 wxCommandEvent* event = new wxCommandEvent(EVT_CLI_CLEAR);

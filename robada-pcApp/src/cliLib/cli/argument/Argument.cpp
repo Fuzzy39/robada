@@ -1,6 +1,6 @@
 #include <cli/argument/Argument.h>
 
-namespace cli
+namespace fcli
 {
     Argument::Argument(std::string name, std::string description, ArgumentType& type) 
         : HasHelpInfo(name, description), type(type)

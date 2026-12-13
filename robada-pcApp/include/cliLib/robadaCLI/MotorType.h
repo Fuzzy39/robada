@@ -5,10 +5,10 @@ namespace robadaCLI
 {
     enum Types
     {
-        MOTOR = cli::builtins::Types::LAST
+        MOTOR = fcli::builtins::Types::LAST
     };
 
-    class MotorType : public cli::ArgumentType
+    class MotorType : public fcli::ArgumentType
     {
     public:
         MotorType();

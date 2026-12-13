@@ -1,7 +1,7 @@
 #pragma once
 #include <ostream>
 
-namespace cli
+namespace fcli
 {
     // HasHelpInfo is an interface that represents something that can be printed out by the help command in the CLI.
     class HasHelpInfo

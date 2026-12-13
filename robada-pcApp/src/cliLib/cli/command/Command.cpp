@@ -4,7 +4,7 @@
 #include <sstream>
 #include <iostream>
 
-namespace cli
+namespace fcli
 {
     Command::Command(TypeRegistry& typeRegistry, std::string name )
         : CommandBase(name), typeRegistry(typeRegistry), onRun(Command::defaultCommand),
@@ -82,7 +82,7 @@ namespace cli
 
 
     // function to do command
-    bool cli::Command::run(std::vector<std::string>args, std::ostream& out)
+    bool fcli::Command::run(std::vector<std::string>args, std::ostream& out)
     {
         std::unique_ptr<UserArgs> argsToPass = parseArguments(args, out);
         bool toReturn = argsToPass.get() != nullptr;

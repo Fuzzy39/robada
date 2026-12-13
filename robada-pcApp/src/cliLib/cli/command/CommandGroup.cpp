@@ -3,20 +3,20 @@
 
 // Too many arguments in my constructor?
 // I mean, yeah.
-cli::CommandGroup::CommandGroup (std::string name, bool isRoot)
-    : cli::CommandBase(name), isRoot(isRoot) {}
+fcli::CommandGroup::CommandGroup (std::string name, bool isRoot)
+    : fcli::CommandBase(name), isRoot(isRoot) {}
 
 
-cli::CommandGroup* cli::CommandGroup::setDescription(std::string description)
+fcli::CommandGroup* fcli::CommandGroup::setDescription(std::string description)
 {
     this->description = description;
     return this;
 }
 
-void cli::CommandGroup::addCommand(CommandBase *command)
+void fcli::CommandGroup::addCommand(CommandBase *command)
 {
     // check that a command with this name doesn't already exist.
-    for(std::unique_ptr<cli::CommandBase>& com : subCommands)
+    for(std::unique_ptr<fcli::CommandBase>& com : subCommands)
     {
         if(command->getName()!=com->getName()) continue;
 
@@ -28,13 +28,13 @@ void cli::CommandGroup::addCommand(CommandBase *command)
     subCommands.push_back(std::unique_ptr<CommandBase>(command));
 }
 
-bool cli::CommandGroup::run(std::vector<std::string>args, std::ostream& out)
+bool fcli::CommandGroup::run(std::vector<std::string>args, std::ostream& out)
 {
 
     // First, try to find a subcommand that fits the bill.
     if (args.size() != 0)
     {
-        cli::CommandBase* subCommand = findSubCommand(args[0]);
+        fcli::CommandBase* subCommand = findSubCommand(args[0]);
         if (subCommand != nullptr)
         {
             // run the subcommand.
@@ -49,7 +49,7 @@ bool cli::CommandGroup::run(std::vector<std::string>args, std::ostream& out)
     return false;
 }
 
-cli::CommandBase* cli::CommandGroup::findSubCommand(std::string name)
+fcli::CommandBase* fcli::CommandGroup::findSubCommand(std::string name)
 {
 
     for(std::unique_ptr<CommandBase>& command : subCommands)
@@ -63,7 +63,7 @@ cli::CommandBase* cli::CommandGroup::findSubCommand(std::string name)
     return nullptr;
 }
 
-bool cli::CommandGroup::commandExists(cli::CommandBase* toFind)
+bool fcli::CommandGroup::commandExists(fcli::CommandBase* toFind)
 {
     // yes, we exist!
     if(toFind == this) return true;
@@ -74,7 +74,7 @@ bool cli::CommandGroup::commandExists(cli::CommandBase* toFind)
         if ( command.get() == toFind) return true;
 
         // if the command we're looking at is a group, search it as well.
-        cli::CommandGroup* group = dynamic_cast<cli::CommandGroup*>(command.get());
+        fcli::CommandGroup* group = dynamic_cast<fcli::CommandGroup*>(command.get());
         if (group != nullptr && group->commandExists(toFind)) return true;
 
     }
@@ -82,7 +82,7 @@ bool cli::CommandGroup::commandExists(cli::CommandBase* toFind)
     return false;
 }
 
-void cli::CommandGroup::printHelp(std::ostream& out)
+void fcli::CommandGroup::printHelp(std::ostream& out)
 {
     out << "Help for " << name << ": " << description << "\nCommands:\n";
     for (std::unique_ptr<CommandBase>& command : subCommands)

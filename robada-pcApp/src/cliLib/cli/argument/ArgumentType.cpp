@@ -1,7 +1,7 @@
 #include <cli/argument/ArgumentType.h>
 #include <iostream>
 
-namespace cli
+namespace fcli
 {
     ArgumentType::ArgumentType(std::string name): HasHelpInfo(name){}
   

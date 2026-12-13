@@ -1,7 +1,7 @@
 #include <cli/HasHelpInfo.h>
 
 // Whole file for just one function. Feels wasteful, almost.
-namespace cli
+namespace fcli
 {
     HasHelpInfo::HasHelpInfo(std::string name, std::string description)
         : name(name), description(description)

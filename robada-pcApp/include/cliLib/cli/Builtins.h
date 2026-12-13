@@ -1,7 +1,8 @@
 #pragma once
 #include <cli/Engine.h>
 
-namespace cli::builtins
+// Builtins provides a few user types. To use one of the types, simply specify fcli::builtins::Types::TYPE when adding an argument to a command.
+namespace fcli::builtins
 {
     enum Types
     {
@@ -47,5 +48,5 @@ namespace cli::builtins
         virtual void DeleteValue(void* value);
     };
 
-    void registerTypes(cli::Engine& engine);
+    void registerTypes(fcli::Engine& engine);
 }
