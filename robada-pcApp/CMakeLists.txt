@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.28)
 
 project(robada-pcApp LANGUAGES CXX)
 set (CMAKE_CXX_STANDARD 23)
+set(CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS ON)
 
 # Warnings
 # if (MSVC)
@@ -39,6 +40,7 @@ add_library(cliLib SHARED "src/cliLib/cli/Engine.cpp" "src/cliLib/cli/HasHelpInf
 "src/cliLib/cli/argument/Argument.cpp" "src/cliLib/cli/argument/ArgumentType.cpp"  
 "src/cliLib/cli/command/CommandGroup.cpp" "src/cliLib/cli/command/Command.cpp" 
 "src/cliLib/robadaCLI/Engine.cpp" "src/cliLib/robadaCLI/MotorType.cpp")
+
 target_include_directories(cliLib PUBLIC "include/cliLib")
 target_include_directories(robadaLib PUBLIC "include/robadaLib/public")
 target_link_libraries(cliLib robadaLib)
